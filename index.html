@@ -1,5 +1,75 @@
 <!DOCTYPE html>
-<html>
-<head><meta charset="utf-8"><title>My Website</title></head>
-<body><h1>Pipeline dobara chal gayi! 🚀</h1></body>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abdullah’s CI/CD Pipeline</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eaf1f7;--card:#fff;--ink:#12233b;--soft:#4a5d77;--line:#b9c9da;--blue:#1d5fd6;--go:#14784a;--on:#fff}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1c2e;--card:#182a43;--ink:#eef4fb;--soft:#a9bcd4;--line:#33496a;--blue:#7fadff;--go:#5fd39b;--on:#0f1c2e}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+main{max-width:960px;margin:auto;padding:64px 20px}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.1}
+h1{font-size:clamp(2.4rem,7vw,4.5rem);font-weight:800;max-width:14ch}
+.intro{margin:20px 0 28px;max-width:52ch;color:var(--soft);font-size:1.1rem}
+button{font:600 1rem system-ui,sans-serif;background:var(--blue);color:var(--on);border:0;border-radius:8px;padding:14px 24px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+ol{list-style:none;margin:48px 0 16px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+li{background:var(--card);border-top:8px solid var(--line);border-radius:4px 4px 14px 14px;padding:20px 16px;transition:border-color .3s}
+li b{display:block;color:var(--soft)}
+li h3{font-size:1.35rem;margin:6px 0 8px}
+li p{color:var(--soft);font-size:.95rem}
+li.now{border-color:var(--blue)}
+li.done{border-color:var(--go)}
+#status{font-weight:600;min-height:1.6em}
+h2{font-size:1.8rem;margin:56px 0 10px}
+footer{margin-top:48px;border-top:2px solid var(--line);padding-top:18px;color:var(--soft)}
+a{color:var(--blue)}
+@media(max-width:700px){ol{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <h1>I push code. The website updates itself. 🚀</h1>
+  <p class="intro">This page was delivered by a CI/CD pipeline that I built on AWS, using three servers.</p>
+  <button id="run">Show how it works</button>
+
+  <ol>
+    <li><b>1</b><h3>GitHub</h3><p>Keeps the code. A push sends a webhook.</p></li>
+    <li><b>2</b><h3>Jenkins</h3><p>Receives the webhook and manages every step.</p></li>
+    <li><b>3</b><h3>SonarQube</h3><p>Scans the code for bugs and quality problems.</p></li>
+    <li><b>4</b><h3>Docker</h3><p>Builds a container and serves this site on port 80.</p></li>
+  </ol>
+  <p id="status" aria-live="polite"></p>
+
+  <h2>What I learned</h2>
+  <p>Launching EC2 servers, setting firewall rules, connecting servers with SSH keys, and fixing real errors one at a time.</p>
+
+  <footer>Built by Abdullah. <a href="https://github.com/70176412-abd/Jenkins">View the code on GitHub</a></footer>
+</main>
+<script>
+const steps = document.querySelectorAll('li');
+const button = document.getElementById('run');
+const status = document.getElementById('status');
+const messages = ['Code pushed to GitHub', 'Jenkins started a build', 'SonarQube is scanning', 'Docker is deploying'];
+button.onclick = () => {
+  button.disabled = true;
+  steps.forEach(s => s.className = '');
+  let i = 0;
+  (function next() {
+    if (i > 0) steps[i - 1].className = 'done';
+    if (i === steps.length) {
+      status.textContent = 'This is the path every update takes to reach you.';
+      button.disabled = false;
+      return;
+    }
+    steps[i].className = 'now';
+    status.textContent = messages[i++];
+    setTimeout(next, 1100);
+  })();
+};
+</script>
+</body>
 </html>
